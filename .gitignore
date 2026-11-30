@@ -43,7 +43,8 @@ app.*.map.json
 /android/app/release
 
 # FVM Version Cache
-.fvm/android/build/
+.fvm/
+android/build/
 
 # Android developer verification snippet (account-specific, not published)
 android/app/src/main/assets/adi-registration.properties
