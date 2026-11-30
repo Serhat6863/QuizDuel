@@ -1,4 +1,4 @@
-package com.example.quizduel
+﻿package com.serhat.quizduel
 
 import io.flutter.embedding.android.FlutterActivity
 

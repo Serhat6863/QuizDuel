@@ -29,40 +29,38 @@ android {
     }
 
     defaultConfig {
-<<<<<<< HEAD
         applicationId = "com.serhat.quizduel"
-=======
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.quizduel"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
->>>>>>> dev
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
+    val hasReleaseKey = keystorePropertiesFile.exists()
+
     signingConfigs {
-        create("release") {
-            keyAlias = keystoreProperties["keyAlias"] as String
-            keyPassword = keystoreProperties["keyPassword"] as String
-            storeFile = file(keystoreProperties["storeFile"] as String)
-            storePassword = keystoreProperties["storePassword"] as String
+        if (hasReleaseKey) {
+            create("release") {
+                keyAlias = keystoreProperties["keyAlias"] as String
+                keyPassword = keystoreProperties["keyPassword"] as String
+                storeFile = file(keystoreProperties["storeFile"] as String)
+                storePassword = keystoreProperties["storePassword"] as String
+            }
         }
     }
 
     buildTypes {
         getByName("release") {
-            // ⚠️ Ces deux lignes assurent qu’il n’y aura plus d’erreur
             isMinifyEnabled = false
             isShrinkResources = false
 
-            signingConfig = signingConfigs.getByName("release")
-        }
-
-        getByName("debug") {
-            signingConfig = signingConfigs.getByName("release")
+            // Signé avec la clé d'upload si android/key.properties existe,
+            // sinon avec la clé debug (build local uniquement, pas pour le Play Store).
+            signingConfig = if (hasReleaseKey) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
 }
